@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Kỹ năng số - Nguyễn Công Tùng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. SETUP & CORE DESIGN */
+        * { box-sizing: border-box; }
+        body { background-color: #050505; margin: 0; padding: 20px 0; display: grid; gap: 40px; place-items: center; min-height: 100vh; }
+        
+        .slide-container {
+            width: 1280px; height: 720px;
+            background-color: #0a0a0a;
+            color: #f8fafc;
+            font-family: 'Urbanist', sans-serif;
+            position: relative;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            padding: 60px;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* DECORATIVE ELEMENTS - CYBER ROBOTIC STYLE */
+        .slide-container::before {
+            content: ''; position: absolute; top: -15%; left: -5%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            z-index: 0;
+        }
+        .slide-container::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 8px;
+            background: linear-gradient(90deg, #3b82f6, #00ffcc);
+            z-index: 2;
+        }
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; margin: 0; }
+        h1 { font-size: 64px; line-height: 1.1; letter-spacing: -1px; text-align: center; width: 100%; }
+        .slide-title { font-size: 40px; margin-bottom: 40px; border-left: 8px solid #3b82f6; padding-left: 20px; text-transform: uppercase; color: #f1f5f9; width: 100%; text-align: left; }
+        p, li { font-size: 22px; line-height: 1.6; color: #94a3b8; }
+        strong { color: #00ffcc; }
+
+        /* LAYOUTS */
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; }
+        
+        /* Title Slide */
+        .title-layout { text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .title-layout h1 span { color: #00ffcc; }
+        .subtitle { font-size: 26px; margin-top: 25px; color: #cbd5e1; text-align: center; max-width: 950px; }
+
+        /* Section Title */
+        .section-title-layout { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .section-title-layout hr { width: 120px; border: 0; height: 4px; background: #3b82f6; margin-bottom: 40px; }
+        .section-title-layout h2 { font-size: 64px; color: #fff; }
+
+        /* Tiled Content */
+        .tiled-content { display: flex; gap: 30px; width: 100%; }
+        .tile { flex: 1; background: rgba(20, 20, 20, 0.6); padding: 35px; border-radius: 24px; border: 1px solid rgba(59, 130, 246, 0.2); }
+        .tile .icon { font-size: 50px; color: #3b82f6; margin-bottom: 25px; }
+        .tile h3 { font-size: 24px; margin-bottom: 15px; color: #fff; }
+
+        /* Two Column Tiled */
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; }
+        .tiled-box { background: rgba(15, 15, 15, 0.9); padding: 35px; border-radius: 20px; border: 1px solid rgba(0, 255, 204, 0.2); }
+        .tiled-box h3 { font-size: 28px; margin-bottom: 20px; color: #00ffcc; display: flex; align-items: center; gap: 15px; }
+
+        /* Graphic/Icon Showcase Instead of Image */
+        .graphic-wrapper { width: 100%; height: 400px; border-radius: 20px; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(0,0,0,0.4) 100%); border: 1px dashed rgba(59, 130, 246, 0.3); }
+        .graphic-wrapper i { font-size: 120px; color: rgba(59, 130, 246, 0.4); }
+
+        /* Bullets */
+        .bullet-list { list-style: none; padding: 0; }
+        .bullet-list li { position: relative; padding-left: 45px; margin-bottom: 25px; }
+        .bullet-list li i { position: absolute; left: 0; top: 5px; color: #3b82f6; font-size: 24px; }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; background: rgba(20, 20, 20, 0.5); border-radius: 15px; overflow: hidden; }
+        th { background: #3b82f6; color: #fff; padding: 20px; text-align: left; font-size: 22px; }
+        td { padding: 20px; border-bottom: 1px solid #333; font-size: 18px; color: #cbd5e1; }
+
+        /* Bleed Layout Modification */
+        .bleed-modified-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center; }
+
+        .profile-badge { background: rgba(59, 130, 246, 0.1); padding: 10px 20px; border-radius: 50px; color: #3b82f6; font-weight: bold; margin-bottom: 20px; font-size: 18px; border: 1px solid rgba(59, 130, 246, 0.3); }
+        
+        /* Footer Contact Info Style */
+        .footer-info { display: flex; justify-content: center; gap: 30px; margin-top: 35px; color: #64748b; font-size: 16px; width: 100%; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px; }
+        .footer-info span { display: flex; align-items: center; gap: 8px; }
+        .footer-info i { color: #3b82f6; }
+    </style>
+</head>
+<body>
+
+<div class="slide-container" id="slide1" style="background: linear-gradient(135deg, #050505 0%, #0f172a 100%);">
+    <div class="title-layout">
+        <div class="profile-badge">BÁO CÁO NHẬP MÔN CÔNG NGHỆ SỐ</div>
+        <h1>Nguyễn Công Tùng</h1>
+        <p class="subtitle">Sinh viên năm nhất | Kỹ thuật Robot | Trường Đại học Công nghệ - ĐHQGHN<br><strong>Chủ đề:</strong> Nâng Tầm Kỹ Năng Số & Ứng Dụng AI</p>
+        <div class="footer-info" style="color: #cbd5e1; font-size: 18px;">
+            <span><i class="fas fa-phone"></i> 0967719022</span>
+            <span><i class="fas fa-envelope"></i> tungcong14122007@gmail.com</span>
+            <span><i class="fas fa-map-marker-alt"></i> Tổ 16, Yên Nghĩa, Hà Nội</span>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">Về Bản Thân</h2>
+    <div class="content-area">
+        <div class="bleed-modified-layout">
+            <div>
+                <p style="font-size: 24px; color: #fff; margin-bottom: 30px;">Kỹ sư Robot tương lai với đam mê khám phá sự giao thoa giữa kỹ thuật phần cứng và trí tuệ nhân tạo.</p>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <p><i class="fas fa-university" style="color: #3b82f6; margin-right: 15px;"></i> <strong>Đơn vị:</strong> UET - ĐHQGHN</p>
+                    <p><i class="fas fa-microchip" style="color: #3b82f6; margin-right: 15px;"></i> <strong>Đam mê:</strong> Khoa học công nghệ, IoT & Tự động hóa</p>
+                    <p><i class="fas fa-running" style="color: #3b82f6; margin-right: 15px;"></i> <strong>Thể thao:</strong> Rèn luyện sức bền và kỷ luật cá nhân</p>
+                </div>
+            </div>
+            <div class="graphic-wrapper">
+                <i class="fas fa-robot"></i>
+            </div>
+        </div>
+        <div class="footer-info">
+            <span><i class="fas fa-phone"></i> 0967719022</span>
+            <span><i class="fas fa-envelope"></i> tungcong14122007@gmail.com</span>
+            <span><i class="fas fa-map-marker-alt"></i> Yên Nghĩa, Hà Nội</span>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Mục tiêu học tập</h2>
+    <div class="content-area">
+        <div class="bullet-list" style="max-width: 1000px; margin: 0 auto;">
+            <ul>
+                <li><i class="fas fa-check-double"></i> <strong>Chuyên môn:</strong> Thành thạo các kỹ thuật quản lý thông tin và dữ liệu khoa học hiện đại.</li>
+                <li><i class="fas fa-check-double"></i> <strong>Công nghệ:</strong> Ứng dụng GenAI vào việc tối ưu hóa lập trình và nghiên cứu ngành Robot.</li>
+                <li><i class="fas fa-check-double"></i> <strong>Kỹ năng mềm:</strong> Xây dựng quy trình cộng tác số chuyên nghiệp để sẵn sàng cho các dự án Lab.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide4">
+    <div class="section-title-layout">
+        <hr>
+        <h2>PHẦN 1<br>Quản Trị Nhóm & Thông Tin</h2>
+    </div>
+</div>
+
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">1. Quản trị Nhóm & Mục tiêu</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="tiled-box">
+                <h3><i class="fas fa-exclamation-circle"></i> Thách thức thường gặp</h3>
+                <p>• Thiếu sự cam kết do mục tiêu mập mờ.<br>• Thảo luận chồng chéo, không ra kết quả.<br>• Phân công vai trò chưa đúng sở trường.</p>
+            </div>
+            <div class="tiled-box">
+                <h3><i class="fas fa-lightbulb"></i> Giải pháp tối ưu</h3>
+                <p>• Mô hình <strong>SMART</strong> cho mọi mục tiêu.<br>• <strong>Brainstorming</strong> & Sơ đồ cây (Hierarchy).<br>• Phân vai Nhóm trưởng & Thư ký ngay từ đầu.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">2. Quản lý Tệp & Thư mục khoa học</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="tiled-box">
+                <h3><i class="fas fa-folder-tree"></i> Cấu trúc Thư mục</h3>
+                <p>• Phân loại theo <strong>Dự án</strong> hoặc <strong>Chủ đề</strong>.<br>• Giới hạn tối đa 3 cấp thư mục con.<br>• Sao lưu 2-3 bản tại các vị trí logic an toàn.</p>
+            </div>
+            <div class="tiled-box">
+                <h3><i class="fas fa-tag"></i> Quy tắc Đặt tên tệp</h3>
+                <p>• Cú pháp: <strong>[Du_an]_[Ngay]_[Noi_dung]</strong>.<br>• Quản lý phiên bản (v1, v2, Final).<br>• Tiết kiệm 40% thời gian tra cứu dữ liệu.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">3. Khai thác & Đánh giá Thông tin</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div class="bullet-list">
+                    <ul>
+                        <li><i class="fas fa-search"></i> <strong>Tìm kiếm nâng cao:</strong> Tận dụng thư viện số và các toán tử tìm nâng cao.</li>
+                        <li><i class="fas fa-check-shield"></i> <strong>Kiểm chứng nguồn:</strong> Đánh giá uy tín tác giả và tính khách quan.</li>
+                        <li><i class="fas fa-biohazard"></i> <strong>Chống tin giả:</strong> Nhận diện sai lệch thông tin và "ảo giác" AI.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="graphic-wrapper">
+                <i class="fas fa-search-plus"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide8">
+    <div class="section-title-layout">
+        <hr>
+        <h2>PHẦN 2<br>Kỹ Thuật Prompt & Công Nghệ</h2>
+    </div>
+</div>
+
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">4. Làm chủ Prompt Engineering</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fas fa-id-card-alt"></i></div>
+                <h3>Khung RTF</h3>
+                <p><strong>Role - Task - Format:</strong> Xác định vai trò chuyên gia, nhiệm vụ và định dạng đầu ra.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fas fa-vial"></i></div>
+                <h3>Khung CREATE</h3>
+                <p><strong>Context - Result - Example:</strong> Cung cấp bối cảnh, kết quả dự kiến và ví dụ cụ thể.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fas fa-history"></i></div>
+                <h3>Tối ưu Iterative</h3>
+                <p>Phản hồi liên tục để AI tinh chỉnh kết quả sát với thực tế nghiên cứu kỹ thuật.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">5. Hệ sinh thái Cộng tác Số</h2>
+    <div class="content-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nền tảng</th>
+                    <th>Chức năng cốt lõi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Lark Suite</strong></td>
+                    <td>Quản trị tập trung: Messenger, Docs, Calendar, Meeting.</td>
+                </tr>
+                <tr>
+                    <td><strong>Trello / Asana</strong></td>
+                    <td>Quản lý tiến độ dự án theo phương pháp Kanban/Gantt.</td>
+                </tr>
+                <tr>
+                    <td><strong>Canva / Miro</strong></td>
+                    <td>Hợp tác sáng tạo trực quan và xây dựng sơ đồ tư duy.</td>
+                </tr>
+                <tr>
+                    <td><strong>Slack</strong></td>
+                    <td>Kênh giao tiếp chuyên sâu cho các dự án phần mềm/robot.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">6. Quy trình Sáng tạo với AI</h2>
+    <div class="content-area">
+        <div class="bullet-list" style="max-width: 900px; margin: 0 auto;">
+            <ul>
+                <li><i class="fas fa-layer-group"></i> <strong>Sản xuất đa phương thức:</strong> Kết hợp AI để tạo văn bản, hình ảnh kỹ thuật và video mô phỏng.</li>
+                <li><i class="fas fa-bolt"></i> <strong>Tăng tốc quy trình:</strong> Tiết kiệm 70% thời gian từ ý tưởng đến bản thảo hoàn thiện.</li>
+                <li><i class="fas fa-user-edit"></i> <strong>Cá nhân hóa nội dung:</strong> Tùy biến thông điệp khoa học phù hợp với từng đối tượng độc giả.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide12">
+    <h2 class="slide-title">Tổng kết: Giá trị gặt hái từ môn học</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="tiled-box">
+                <h3><i class="fas fa-brain"></i> Thay đổi tư duy số</h3>
+                <p>• Hiểu rõ AI không thay thế con người, mà người làm chủ được AI sẽ thay thế người không biết dùng.<br>• Chuyển từ tư duy "tìm kiếm thông thường" sang "khai thác và kiểm chứng thông tin chuyên sâu".</p>
+            </div>
+            <div class="tiled-box">
+                <h3><i class="fas fa-tools"></i> Năng lực thực thi</h3>
+                <p>• Biết cách tổ chức, lưu trữ file CAD/Code Robot có hệ thống, không còn tình trạng thất lạc dữ liệu.<br>• Thành thạo các bộ khung Prompt (RTF, CREATE) giúp rút ngắn thời gian debug và viết thuật toán.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide13">
+    <h2 class="slide-title">Tự đánh giá & Định hướng phát triển</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile" style="border-top-color: #00ffcc;">
+                <div class="icon" style="color: #00ffcc;"><i class="fas fa-star"></i></div>
+                <h3>Điểm mạnh đã đạt</h3>
+                <p>Nhanh nhạy trong việc ứng dụng công cụ mới. Có tinh thần kỷ luật cao được rèn luyện từ thể thao để bền bỉ chạy dự án nhóm.</p>
+            </div>
+            <div class="tile" style="border-top-color: #f59e0b;">
+                <div class="icon" style="color: #f59e0b;"><i class="fas fa-exclamation-triangle"></i></div>
+                <h3>Điểm cần cải thiện</h3>
+                <p>Đôi khi còn quá phụ thuộc vào kết quả đầu tiên của AI. Cần rèn luyện sâu hơn kỹ năng phản biện và tư duy lặp (Iterative).</p>
+            </div>
+            <div class="tile" style="border-top-color: #3b82f6;">
+                <div class="icon" style="color: #3b82f6;"><i class="fas fa-chart-line"></i></div>
+                <h3>Kế hoạch tương lai</h3>
+                <p>Áp dụng 100% quy trình cộng tác số vào các bài tập lớn tại UET. Xây dựng một thư viện Prompt cá nhân phục vụ riêng cho ngành Robot.</p>
+            </div>
+        </div>
+        <div class="footer-info" style="color: #cbd5e1; margin-top: 30px;">
+            <span><i class="fas fa-user"></i> Nguyễn Công Tùng - Kỹ thuật Robot (UET)</span>
+            <span><i class="fas fa-phone"></i> 0967719022</span>
+            <span><i class="fas fa-envelope"></i> tungcong14122007@gmail.com</span>
+            <span><i class="fas fa-map-marker-alt"></i> Tổ 16, Yên Nghĩa, Hà Nội</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
